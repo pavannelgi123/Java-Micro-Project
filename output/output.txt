@@ -1,0 +1,35 @@
+Run 1 - Account gets locked (correct login is admin / java123)
+--------------------------------------------------------------
+[LOG] Session log opened.
+
+Username: admin
+Password: wrong
+[LOG] #1 Failed attempt 1
+Error: Wrong username or password. Attempts left: 2
+
+Username: root
+Password: 123
+[LOG] #2 Failed attempt 2
+Error: Wrong username or password. Attempts left: 1
+
+Username: admin
+Password: abc
+[LOG] #3 Account locked
+LOCKED: Too many failed attempts (3). Account locked.
+[LOG] Session log closed (3 entries).
+
+
+Run 2 - Login succeeds on the second attempt
+--------------------------------------------
+[LOG] Session log opened.
+
+Username: admin
+Password: bad
+[LOG] #1 Failed attempt 1
+Error: Wrong username or password. Attempts left: 2
+
+Username: admin
+Password: java123
+[LOG] #2 Login successful for user admin
+Login successful. Welcome, admin!
+[LOG] Session log closed (2 entries).
