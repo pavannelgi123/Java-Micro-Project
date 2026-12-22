@@ -1,57 +1,78 @@
-# Login Attempt Manager
+login-attempt-manager-62
 
-## 1. About the Project
+Micro project on Login Attempt Manager
 
-The **Login Attempt Manager** is a console-based Java mini project that allows only a fixed number of login tries (3). The user enters a username and password repeatedly until the login succeeds. After too many failures, a custom `AccountLockedException` is thrown and the account is locked.
+Login Attempt Manager
 
-A nested `try` block is used so that the session log (a resource) is always closed, whether the login succeeds or fails.
+OOP with Java – Micro-Project
 
-| Detail | Information |
-| ------ | ----------- |
-| Course | OOP with Java |
-| Course Code | 1BCS302 |
-| Project Title | Login Attempt Manager |
-| Problem Number | 62 |
-| College | BLDEA's V. P. Dr. P. G. Halakatti College of Engineering and Technology, Vijayapur |
+Course Code: 1BCS302
+Project Title: Login Attempt Manager
+Problem Number: 62
+Difficulty Level: Easy
 
 ---
 
-## 2. Objectives
+1. Team Details
 
-- To create custom exception classes (`AccountLockedException` and `InvalidCredentialsException`) by extending `Exception`.
-- To use a nested try-catch-finally structure so the session log is always cleaned up, even when login fails.
-- To apply control flow (while loop, if conditions, counters) to limit the number of login attempts.
+Name| USN| Roll No.| GitHub Username
+Pavan| 2BL25CS073| 68| pavannelgi123
 
----
-
-## 3. Student Details
-
-| Detail | Information |
-| ------ | ----------- |
-| Name | Pavan |
-| USN | 2BL25CS073 |
-| Roll No. | 68 |
-| Class | 3rd Semester - A |
-| Batch | A2 |
-| Course Coordinator | Prof. Pratap Solapur |
+GitHub Repository: https://github.com/pavannelgi123/Java-Micro-Project
 
 ---
 
-## 4. Concepts Used
+2. Problem Statement
 
-- Exception handling: `try`, `catch`, `finally`, `throw` and `throws`
-- Nested try blocks (outer try for the resource, inner try for each attempt)
-- Custom (user-defined) exceptions using inheritance (`extends Exception`)
-- Classes, objects and encapsulation (private fields, constructor, getter)
-- Control flow: `while` loop, `if` statements and a failed-attempt counter
-- `Scanner` for console input
+The objective of this project is to develop a Java application that demonstrates Exception Handling, Custom Exceptions, and Nested Try-Catch-Finally blocks.
+
+The program implements a login system that allows a maximum of three login attempts. If the user enters incorrect credentials three times, the account gets locked by throwing a custom "AccountLockedException".
+
+The program performs the following operations:
+
+1. Accepts username and password from the user.
+2. Validates the entered login credentials.
+3. Allows a maximum of three login attempts.
+4. Throws "InvalidCredentialsException" when incorrect credentials are entered.
+5. Throws "AccountLockedException" after three failed attempts.
+6. Uses a nested try-catch-finally structure to handle exceptions.
+7. Ensures that the session log is always closed using the finally block.
+
+The project demonstrates how Java handles program flow using exception handling and resource cleanup.
 
 ---
 
-## 5. Project Structure
+3. Objectives
 
-```text
+- To understand exception handling in Java.
+- To create custom exception classes.
+- To use "try", "catch", "finally", "throw" and "throws".
+- To understand nested try-catch-finally blocks.
+- To implement a maximum login attempt limit.
+- To demonstrate inheritance using custom exceptions.
+- To understand resource management using the finally block.
+
+---
+
+4. Concepts Used
+
+Concept| Description| Implemented In
+Exception Handling| Handling errors using try-catch blocks.| LoginAttemptManager.java
+Custom Exceptions| Creating user-defined exceptions by extending Exception.| AccountLockedException, InvalidCredentialsException
+Nested Try Blocks| Using a try block inside another try block.| LoginAttemptManager.java
+Finally Block| Executes cleanup code whether login succeeds or fails.| Session log cleanup
+Inheritance| Custom exception classes extend the Exception class.| Exception classes
+Encapsulation| Using private fields, constructors and getters.| SessionLog, LoginManager
+Control Flow| Using while loops, if conditions and counters.| LoginManager
+Scanner| Accepting username and password from the user.| LoginAttemptManager.java
+
+---
+
+5. Project Structure
+
 Login-Attempt-Manager/
+│
+├── README.md
 │
 ├── src/
 │   └── LoginAttemptManager.java
@@ -60,134 +81,176 @@ Login-Attempt-Manager/
 │   └── output.txt
 │
 ├── .gitignore
-└── README.md
-```
+│
+└── 
 
 ---
 
-## 6. System Design / Logic
+6. Description of Java Classes
 
-| Class | Purpose |
-| ----- | ------- |
-| `AccountLockedException` | Custom checked exception thrown when the account is locked |
-| `InvalidCredentialsException` | Custom checked exception thrown for a wrong username or password |
-| `SessionLog` | Represents a resource: the constructor opens it, `write()` records an event and `close()` closes it |
-| `LoginManager` | Checks the username and password and counts failed attempts (maximum 3) |
-| `LoginAttemptManager` | Contains `main()`; the outer try guards the log and the inner try handles one attempt |
+LoginAttemptManager.java
 
-`AccountLockedException` is not caught by the inner try, so it passes to the outer catch, which reports the lock. The `finally` block then always closes the session log.
+This is the main Java file of the project.
+
+Responsibilities:
+
+- Accepts username and password.
+- Controls the login process.
+- Handles exceptions.
+- Displays login success or failure messages.
+- Ensures that the session log is closed.
+
+Custom Exception Classes
+
+- "AccountLockedException" – Thrown when the maximum number of failed login attempts is reached.
+- "InvalidCredentialsException" – Thrown when the username or password is incorrect.
+
+Other Classes
+
+- "SessionLog" – Records login events and manages the session log resource.
+- "LoginManager" – Validates login credentials and counts failed attempts.
 
 ---
 
-## 7. Algorithm
+7. Algorithm
 
-1. Start the program, create the `LoginManager` (maximum 3 attempts) and open the session log.
-2. Enter the outer try block and start a loop that runs until the login is successful.
-3. In the inner try block, read the username and password.
-4. Call `login()`. If the credentials match, log the success and exit the loop.
-5. If they do not match, increment the failed-attempt counter.
-6. If the counter is less than 3, throw `InvalidCredentialsException`; the inner catch prints the attempts left and the loop repeats.
-7. If the counter reaches 3, throw `AccountLockedException`; the outer catch prints that the account is locked.
-8. The `finally` block always closes the session log, then the program stops.
+1. Start the program.
+2. Create the LoginManager object and initialize the maximum attempts to 3.
+3. Open the session log.
+4. Read the username and password from the user.
+5. Check whether the entered credentials are correct.
+6. If the credentials are correct, display the login success message.
+7. If the credentials are incorrect, increment the failed-attempt counter.
+8. If the failed attempts are less than 3, throw "InvalidCredentialsException".
+9. If the failed attempts reach 3, throw "AccountLockedException".
+10. Handle the exceptions using appropriate catch blocks.
+11. Execute the finally block to close the session log.
+12. Stop the program.
 
 ---
 
-## 8. How to Compile and Run
+8. How to Compile and Run
 
-### Requirements
+Requirements
 
-- Java Development Kit (JDK 8 or higher)
-- Visual Studio Code or any Java-supported IDE
-- Command Prompt, PowerShell or Terminal
+- Java Development Kit (JDK 8 or higher).
+- Visual Studio Code or any Java-supported IDE.
+- Windows PowerShell or Command Prompt.
 
-### Steps
+Step 1: Open the project folder
 
-```bash
-# 1. Go to the src folder
+Open the terminal inside the main project directory.
+
+Step 2: Navigate to the src folder
+
 cd src
 
-# 2. Compile the program
+Step 3: Compile the Java file
+
 javac LoginAttemptManager.java
 
-# 3. Run the program
-java LoginAttemptManager
-```
+Step 4: Execute the program
 
-The correct login is **Username:** `admin` and **Password:** `java123`.
+java LoginAttemptManager
+
+Default Login Credentials:
+
+- Username: "admin"
+- Password: "java123"
 
 ---
 
-## 9. Sample Input and Output
+9. Sample Input and Expected Output
 
-### Run 1 - Account gets locked
+Test Case 1: Account Locked After Three Failed Attempts
 
-```text
-[LOG] Session log opened.
+Input:
 
 Username: admin
 Password: wrong
-[LOG] #1 Failed attempt 1
-Error: Wrong username or password. Attempts left: 2
 
 Username: root
 Password: 123
-[LOG] #2 Failed attempt 2
-Error: Wrong username or password. Attempts left: 1
 
 Username: admin
 Password: abc
-[LOG] #3 Account locked
-LOCKED: Too many failed attempts (3). Account locked.
-[LOG] Session log closed (3 entries).
-```
 
-### Run 2 - Login succeeds on the second attempt
+Expected Output:
 
-```text
 [LOG] Session log opened.
 
-Username: admin
-Password: bad
 [LOG] #1 Failed attempt 1
 Error: Wrong username or password. Attempts left: 2
 
+[LOG] #2 Failed attempt 2
+Error: Wrong username or password. Attempts left: 1
+
+[LOG] #3 Account locked
+LOCKED: Too many failed attempts (3). Account locked.
+
+[LOG] Session log closed (3 entries).
+
+Test Case 2: Successful Login
+
+Input:
+
+Username: admin
+Password: bad
+
 Username: admin
 Password: java123
+
+Expected Output:
+
+[LOG] Session log opened.
+
+[LOG] #1 Failed attempt 1
+Error: Wrong username or password. Attempts left: 2
+
 [LOG] #2 Login successful for user admin
 Login successful. Welcome, admin!
+
 [LOG] Session log closed (2 entries).
-```
 
-In both runs the line `Session log closed` is printed last, which shows that the `finally` block cleans up the resource whether the login succeeds or fails.
+Test Case 3: Maximum Login Attempts
 
----
+Expected Output:
 
-## 10. Test Cases
-
-| No. | Input / Condition | Expected Output |
-| --- | ----------------- | --------------- |
-| 1 | Correct username and password on 1st try | Login successful, log closed |
-| 2 | 1 wrong attempt, then correct | Attempts left: 2, then login successful |
-| 3 | 2 wrong attempts, then correct (boundary) | Attempts left: 2, 1, then login successful |
-| 4 | 3 wrong attempts in a row | `AccountLockedException`, account locked |
-| 5 | Correct username, wrong password | Invalid credentials, attempts left shown |
-| 6 | Wrong username, correct password | Invalid credentials, attempts left shown |
-| 7 | Empty username and password | Counted as a failed attempt |
-| 8 | Login fails and account locks | Session log still closed (`finally` runs) |
+LOCKED: Too many failed attempts (3). Account locked.
+[LOG] Session log closed (3 entries).
 
 ---
 
-## 11. Conclusion
+10. Features of the Project
 
-I developed a console-based Login Attempt Manager in Java that allows a fixed number of login tries and locks the account by throwing a custom `AccountLockedException` after too many failures. While building it I practised custom exceptions, nested try-catch-finally blocks and control flow. I also learned that a `finally` block guarantees that a resource such as a session log is always released, even when the login fails.
+- Allows a maximum of three login attempts.
+- Validates username and password.
+- Uses custom exception classes.
+- Demonstrates nested try-catch-finally blocks.
+- Locks the account after repeated failed attempts.
+- Records login activities using a session log.
+- Ensures resource cleanup using the finally block.
+- Uses simple and reusable Java classes.
 
 ---
 
-## 12. References
+11. Conclusion
 
-1. Herbert Schildt, *Java: The Complete Reference*, McGraw-Hill.
-2. Class notes and lab manual, OOP with Java (1BCS302).
+The Login Attempt Manager project demonstrates the concepts of exception handling and custom exceptions in Java.
+
+Through this project, we learned how to create user-defined exceptions, use nested try-catch-finally blocks, validate login credentials and restrict the number of login attempts.
+
+We also understood the importance of the finally block in ensuring that resources such as session logs are properly closed, whether the login succeeds or fails.
 
 ---
 
-**Project:** Login Attempt Manager | **Course:** OOP with Java (1BCS302)
+12. References
+
+1. Herbert Schildt, Java: The Complete Reference, McGraw-Hill.
+2. Class notes and laboratory manual, OOP with Java (1BCS302).
+
+---
+
+Project: Login Attempt Manager
+Course: OOP with Java (1BCS302)
+GitHub: pavannelgi123
